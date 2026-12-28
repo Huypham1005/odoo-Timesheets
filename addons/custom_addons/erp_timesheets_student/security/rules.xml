@@ -1,0 +1,45 @@
+<odoo>
+    <!-- Global rule: Cô lập dữ liệu đa công ty -->
+    <record id="rule_analytic_line_student_company" model="ir.rule">
+        <field name="name">Timesheet Student: Multi-company</field>
+        <field name="model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Nhân viên chỉ đọc/tạo/sửa/xóa dòng timesheet của chính mình -->
+    <record id="rule_analytic_line_student_employee" model="ir.rule">
+        <field name="name">Timesheet Student: Employee own timesheets</field>
+        <field name="model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="groups" eval="[(4, ref('group_ts_employee'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+        <field name="domain_force">[('project_id', '!=', False), '|', ('user_id', '=', user.id), ('employee_id.user_id', '=', user.id)]</field>
+    </record>
+
+    <!-- Quản lý dự án được xem và duyệt dòng thuộc dự án mình quản lý -->
+    <record id="rule_analytic_line_student_pm" model="ir.rule">
+        <field name="name">Timesheet Student: PM managed projects</field>
+        <field name="model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="groups" eval="[(4, ref('group_ts_pm'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="domain_force">[('project_id', '!=', False), ('project_id.user_id', '=', user.id)]</field>
+    </record>
+
+    <!-- Người tổng hợp chỉ được xem toàn bộ dòng timesheet trong công ty, không sửa/xóa -->
+    <record id="rule_analytic_line_student_aggregator" model="ir.rule">
+        <field name="name">Timesheet Student: Aggregator read-only</field>
+        <field name="model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="groups" eval="[(4, ref('group_ts_aggregator'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="domain_force">[('project_id', '!=', False)]</field>
+    </record>
+</odoo>

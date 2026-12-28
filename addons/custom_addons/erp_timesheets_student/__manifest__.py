@@ -1,11 +1,18 @@
-# custom_addons/erp_timesheets_student/__manifest__.py
 {
     'name': 'ERP Timesheets Student',
     'version': '19.0.1.0.0',
+    'author': 'group',
+    'license': 'LGPL-3',
     'category': 'Services/Timesheets',
-    'depends': ['hr_timesheet', 'project'],
+    'depends': [
+        'base',
+        'hr_timesheet',
+        'project',
+    ],
     'data': [
+        'security/groups.xml',
         'security/ir.model.access.csv',
+        'security/rules.xml',
         'views/analytic_line_views.xml',
     ],
     'installable': True,

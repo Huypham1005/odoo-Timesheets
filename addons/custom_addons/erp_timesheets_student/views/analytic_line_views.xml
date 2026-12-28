@@ -1,14 +1,49 @@
-<!-- custom_addons/erp_timesheets_student/views/analytic_line_views.xml -->
 <odoo>
     <record id="hr_timesheet_line_tree_student" model="ir.ui.view">
         <field name="name">account.analytic.line.list.student</field>
         <field name="model">account.analytic.line</field>
-        <!-- XML ID của view gốc cần kế thừa -->
         <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
         <field name="arch" type="xml">
-            <!-- Chèn trường mới vào sau cột unit_amount -->
+            <xpath expr="//field[@name='unit_amount']" position="before">
+                <field name="ts_start_datetime" optional="show"/>
+                <field name="ts_end_datetime" optional="show"/>
+            </xpath>
             <xpath expr="//field[@name='unit_amount']" position="after">
-                <field name="student_review_state"/>
+                <field name="ts_billable" optional="show"/>
+                <field name="ts_review_state" optional="show"/>
+                <field name="ts_version" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_timesheet_line_form_student" model="ir.ui.view">
+        <field name="name">account.analytic.line.form.student</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Chi tiết giờ công &amp; Kiểm soát (T08 / T09)">
+                    <group>
+                        <field name="ts_start_datetime"/>
+                        <field name="ts_end_datetime"/>
+                        <field name="ts_billable"/>
+                    </group>
+                    <group>
+                        <field name="ts_review_state"/>
+                        <field name="ts_version"/>
+                        <field name="ts_period_locked" readonly="1"/>
+                        <field name="ts_review_note" readonly="1"/>
+                    </group>
+                    <div class="mt-2">
+                        <button name="action_submit" type="object" string="Gửi duyệt"
+                                class="btn-primary me-2"
+                                invisible="ts_review_state not in ('draft', 'rejected')"/>
+                        <button name="action_approve" type="object" string="Duyệt"
+                                class="btn-success me-2"
+                                groups="erp_timesheets_student.group_ts_pm"
+                                invisible="ts_review_state != 'submitted'"/>
+                    </div>
+                </group>
             </xpath>
         </field>
     </record>
