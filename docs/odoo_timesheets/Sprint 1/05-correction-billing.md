@@ -9,10 +9,10 @@
 - **Mốc 2 – Hóa đơn đã vào sổ (`INV/2026/00002`):** Sau khi xác nhận vào sổ, số giờ và giá trị giữ nguyên (`8,00 Giờ`, `1.760.000 ₫`). Khi thao tác sửa bảng chấm công đã xuất hóa đơn, hệ thống chặn và hiển thị thông báo: *"Thao tác không hợp lệ — Bạn không thể chỉnh sửa bảng chấm công đã được xuất hóa đơn."*
 
 ## 3. Bằng chứng chụp màn hình
-- Mốc 1a (Nháp): ![Invoice Draft](./t05-01-invoice-draft.png)
-- Mốc 1b (Timesheet trước khi vào sổ): ![Timesheet Before Post](./t05-02-timesheet-before-post.png)
-- Mốc 2a (Đã vào sổ): ![Invoice Posted](./t05-03-invoice-posted.png)
-- Mốc 2b (Chặn sửa): ![Timesheet Locked](./t05-04-timesheet-locked.png)
+- Mốc 1a (Nháp): ![Invoice Draft](./screenshots/t05-01-invoice-draft.png)
+- Mốc 1b (Timesheet trước khi vào sổ): ![Timesheet Before Post](./screenshots/t05-02-timesheet-before-post.png)
+- Mốc 2a (Đã vào sổ): ![Invoice Posted](./screenshots/t05-03-invoice-posted.png)
+- Mốc 2b (Chặn sửa): ![Timesheet Locked](./screenshots/t05-04-timesheet-locked.png)
 
 ## 4. Đề xuất tùy chỉnh
 - Giữ khóa cứng bản ghi `account.analytic.line` đã liên kết hóa đơn ở trạng thái *Đã vào sổ*.

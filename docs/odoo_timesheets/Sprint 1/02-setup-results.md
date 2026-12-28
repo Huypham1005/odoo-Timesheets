@@ -14,15 +14,44 @@ Add-on khởi tạo giữ giao diện gốc và bổ sung bộ kiểm thử. Ch�
 
 ---
 
-# Minh chứng trên Odoo
+## 1. Minh chứng trên Odoo
 
-![alt text](my_timesheets.png)
+![My Timesheets](screenshots/my_timesheets.png)
 
-**Hình 1 · My Timesheets.** 
+**Hình 1 · My Timesheets.**
 
-![alt text](APP.png)
+![Apps](screenshots/APP.png)
 
-**Hình 2 · Apps.** Bỏ bộ lọc Apps rồi tìm ERP Timesheets Student. 
+**Hình 2 · Apps.** Bỏ bộ lọc Apps rồi tìm ERP Timesheets Student.
+
+---
+
+## 2. Tài khoản demo thử nghiệm (trên DB `odoo_lab`)
+
+| Vai trò | Login | Quyền dự kiến kiểm thử |
+|---|---|---|
+| Quản trị viên (Admin) | `admin` | Cài đặt/nâng cấp module, thiết lập nhóm quyền |
+| Nhân viên thử nghiệm | `demo_employee` *(tạo qua Settings → Users / test fixture)* | Ghi giờ công, chạy timer, gửi duyệt |
+| Quản lý dự án | `demo_pm` *(tạo qua Settings → Users / test fixture)* | Duyệt / từ chối giờ thuộc dự án phụ trách |
+| Người tổng hợp | `demo_billing` *(tạo qua Settings → Users / test fixture)* | Xem báo cáo, bàn giao giờ tính phí |
+
+*(Lưu ý: Không sử dụng tài khoản cổng 8080 của ứng dụng ERP.Core gốc; các bài test tự động sử dụng `new_test_user` cô lập trên transaction).*
+
+---
+
+## 3. Quy trình tạo Fork & chạy Test
+
+1. **Tạo fork & nhánh làm việc (thành viên):**
+   - Bấm **Fork** repo gốc trên GitHub về tài khoản cá nhân, sau đó clone fork về máy và tạo nhánh theo mã task (ví dụ: `feat/t08-timesheet-overlap`).
+   - Sau khi hoàn tất, tạo Pull Request từ fork vào nhánh `main` của repo gốc; **chỉ Leader** thực hiện merge/tag.
+2. **Cập nhật & cài module `erp_timesheets_student` trên Docker:**
+   ```powershell
+   docker compose exec web odoo -c /etc/odoo/odoo.conf -d odoo_lab -u erp_timesheets_student --stop-after-init
+   ```
+3. **Chạy bộ kiểm thử tự động (Unit/Integration Tests):**
+   ```powershell
+   docker compose exec web odoo -c /etc/odoo/odoo.conf -d odoo_lab --test-tags /erp_timesheets_student --stop-after-init
+   ```
 
 
 

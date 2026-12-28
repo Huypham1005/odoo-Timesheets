@@ -1,0 +1,13 @@
+pair_id,context_id,source_group,timestamp,user_id,note_text,candidate_task_id,project_id,task_name,is_assigned,is_recent_task,label,negative_type
+P001,C001,odoo_synthetic,2026-12-20 09:30:00,4,Sua loi khong luu duoc timer khi f5 trang,101,10,Xay dung chuc nang Start/Stop timer tren Odoo,1,1,1,none
+P002,C001,odoo_synthetic,2026-12-20 09:30:00,4,Sua loi khong luu duoc timer khi f5 trang,102,10,Kiem thu timer qua ngay va mat ket noi,1,0,0,hard
+P003,C001,odoo_synthetic,2026-12-20 09:30:00,4,Sua loi khong luu duoc timer khi f5 trang,205,12,Tao bao cao doi soat hoa don theo ky,0,0,0,easy
+P004,C002,odoo_synthetic,2026-12-21 14:15:00,5,Viet API loc gio da duyet cho ben hoa don,201,12,Loc gio tinh phi va chong ban giao trung,1,1,1,none
+P005,C002,odoo_synthetic,2026-12-21 14:15:00,5,Viet API loc gio da duyet cho ben hoa don,202,12,Doi soat dieu chinh gio sau xuat hoa don,1,0,0,hard
+P006,C002,odoo_synthetic,2026-12-21 14:15:00,5,Viet API loc gio da duyet cho ben hoa don,101,10,Xay dung chuc nang Start/Stop timer tren Odoo,0,0,0,easy
+P007,C003,odoo_synthetic,2026-12-22 10:00:00,4,Them rule chan sua entry da khoa ky,105,11,Duyet tu choi gui lai va khoa ky,1,1,1,none
+P008,C003,odoo_synthetic,2026-12-22 10:00:00,4,Them rule chan sua entry da khoa ky,106,11,Tao ky va gui duyet bang gio,1,1,0,hard
+P009,C004,github_public,2026-12-23 16:40:00,6,Fix pagination bug in analytic report export,301,15,Fix analytic CSV export pagination,1,0,1,none
+P010,C004,github_public,2026-12-23 16:40:00,6,Fix pagination bug in analytic report export,302,15,Refactor analytic report PDF header,1,0,0,hard
+P011,C005,odoo_synthetic,2026-12-24 11:20:00,7,Ho tro khach hang kiem tra loi ngoai le khong ro,101,10,Xay dung chuc nang Start/Stop timer tren Odoo,0,0,0,easy
+P012,C005,odoo_synthetic,2026-12-24 11:20:00,7,Ho tro khach hang kiem tra loi ngoai le khong ro,201,12,Loc gio tinh phi va chong ban giao trung,0,0,0,easy

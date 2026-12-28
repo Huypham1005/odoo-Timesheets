@@ -1,6 +1,6 @@
 [options]
 admin_passwd = REPLACE_WITH_ANOTHER_LONG_RANDOM_PASSWORD
-addons_path = /mnt/extra-addons
+addons_path = /mnt/extra-addons, /mnt/extra-addons/custom_addons
 data_dir = /var/lib/odoo
 list_db = True
 workers = 0
